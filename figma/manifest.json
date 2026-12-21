@@ -1,0 +1,9 @@
+{
+  "name": "vnssbelle design system",
+  "id": "vnssbelle-design-system-local",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}

@@ -1,0 +1,61 @@
+{
+  "color": {
+    "$type": "color",
+    "canvas": {
+      "$value": "{primitive.white}"
+    },
+    "surface": {
+      "$value": "{primitive.white}"
+    },
+    "text": {
+      "$value": "{primitive.brown.990}"
+    },
+    "text-muted": {
+      "$value": "{primitive.brown.800}"
+    },
+    "border": {
+      "$value": "{primitive.brown.990}"
+    },
+    "border-control": {
+      "$value": "{primitive.brown.990}"
+    },
+    "action": {
+      "$value": "{primitive.lilac.800}"
+    },
+    "action-hover": {
+      "$value": "{primitive.brown.990}"
+    },
+    "action-border": {
+      "$value": "{primitive.brown.990}"
+    },
+    "on-action": {
+      "$value": "{primitive.white}"
+    },
+    "selected": {
+      "$value": "{primitive.lilac.100}"
+    },
+    "link": {
+      "$value": "{primitive.lilac.800}"
+    },
+    "focus": {
+      "$value": "{primitive.lilac.800}"
+    },
+    "highlight": {
+      "$value": "{primitive.butter.200}"
+    },
+    "on-highlight": {
+      "$value": "{primitive.brown.990}"
+    },
+    "danger": {
+      "$value": "{primitive.red.800}"
+    },
+    "success": {
+      "$value": "{primitive.green.800}"
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$value": "none"
+    }
+  }
+}

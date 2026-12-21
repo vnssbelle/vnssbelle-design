@@ -1,0 +1,61 @@
+{
+  "color": {
+    "$type": "color",
+    "canvas": {
+      "$value": "{primitive.brown.950}"
+    },
+    "surface": {
+      "$value": "{primitive.brown.900}"
+    },
+    "text": {
+      "$value": "{primitive.cream.100}"
+    },
+    "text-muted": {
+      "$value": "{primitive.brown.300}"
+    },
+    "border": {
+      "$value": "{primitive.brown.700}"
+    },
+    "border-control": {
+      "$value": "{primitive.brown.400}"
+    },
+    "action": {
+      "$value": "{primitive.lilac.300}"
+    },
+    "action-hover": {
+      "$value": "{primitive.lilac.200}"
+    },
+    "action-border": {
+      "$value": "{primitive.cream.100}"
+    },
+    "on-action": {
+      "$value": "{primitive.brown.950}"
+    },
+    "selected": {
+      "$value": "{primitive.lilac.900}"
+    },
+    "link": {
+      "$value": "{primitive.lilac.300}"
+    },
+    "focus": {
+      "$value": "{primitive.lilac.300}"
+    },
+    "highlight": {
+      "$value": "{primitive.butter.200}"
+    },
+    "on-highlight": {
+      "$value": "{primitive.brown.950}"
+    },
+    "danger": {
+      "$value": "{primitive.red.300}"
+    },
+    "success": {
+      "$value": "{primitive.green.300}"
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$value": "0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.4)"
+    }
+  }
+}

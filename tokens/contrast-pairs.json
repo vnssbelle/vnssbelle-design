@@ -1,0 +1,107 @@
+[
+  {
+    "foreground": "text",
+    "background": "canvas",
+    "kind": "text"
+  },
+  {
+    "foreground": "text",
+    "background": "surface",
+    "kind": "text"
+  },
+  {
+    "foreground": "text-muted",
+    "background": "canvas",
+    "kind": "text"
+  },
+  {
+    "foreground": "text-muted",
+    "background": "surface",
+    "kind": "text"
+  },
+  {
+    "foreground": "link",
+    "background": "canvas",
+    "kind": "text"
+  },
+  {
+    "foreground": "link",
+    "background": "surface",
+    "kind": "text"
+  },
+  {
+    "foreground": "danger",
+    "background": "canvas",
+    "kind": "text"
+  },
+  {
+    "foreground": "danger",
+    "background": "surface",
+    "kind": "text"
+  },
+  {
+    "foreground": "success",
+    "background": "canvas",
+    "kind": "text"
+  },
+  {
+    "foreground": "success",
+    "background": "surface",
+    "kind": "text"
+  },
+  {
+    "foreground": "text",
+    "background": "selected",
+    "kind": "text"
+  },
+  {
+    "foreground": "on-action",
+    "background": "action",
+    "kind": "text"
+  },
+  {
+    "foreground": "on-action",
+    "background": "action-hover",
+    "kind": "text"
+  },
+  {
+    "foreground": "on-highlight",
+    "background": "highlight",
+    "kind": "text"
+  },
+  {
+    "foreground": "border-control",
+    "background": "canvas",
+    "kind": "ui"
+  },
+  {
+    "foreground": "border-control",
+    "background": "surface",
+    "kind": "ui"
+  },
+  {
+    "foreground": "focus",
+    "background": "canvas",
+    "kind": "ui"
+  },
+  {
+    "foreground": "focus",
+    "background": "surface",
+    "kind": "ui"
+  },
+  {
+    "foreground": "action-border",
+    "background": "canvas",
+    "kind": "ui"
+  },
+  {
+    "foreground": "action-border",
+    "background": "surface",
+    "kind": "ui"
+  },
+  {
+    "foreground": "focus",
+    "background": "selected",
+    "kind": "ui"
+  }
+]

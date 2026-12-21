@@ -1,0 +1,78 @@
+{
+  "color": {
+    "$type": "color",
+    "canvas": {
+      "$value": "{primitive.cream.50}",
+      "$description": "The page itself. Cream holds about 85–90% of any view."
+    },
+    "surface": {
+      "$value": "{primitive.cream.0}",
+      "$description": "Lifts menus, cards and controls off the canvas."
+    },
+    "text": {
+      "$value": "{primitive.brown.800}",
+      "$description": "Main text and icons. Brown instead of black."
+    },
+    "text-muted": {
+      "$value": "{primitive.brown.600}",
+      "$description": "Captions and supporting details."
+    },
+    "border": {
+      "$value": "{primitive.cream.300}",
+      "$description": "Decorative dividers only. Not strong enough to mark a control."
+    },
+    "border-control": {
+      "$value": "{primitive.brown.500}",
+      "$description": "Edges of controls. At least 3:1 against canvas and surface."
+    },
+    "action": {
+      "$value": "{primitive.lilac.300}",
+      "$description": "Lilac acts: the fill of anything you can press or have selected."
+    },
+    "action-hover": {
+      "$value": "{primitive.lilac.400}",
+      "$description": "Action fill while hovered."
+    },
+    "action-border": {
+      "$value": "{primitive.brown.800}",
+      "$description": "Required around every action fill, because lilac alone is too pale on cream."
+    },
+    "on-action": {
+      "$value": "{primitive.brown.800}",
+      "$description": "Text and icons on an action fill."
+    },
+    "selected": {
+      "$value": "{primitive.lilac.100}",
+      "$description": "Soft tint behind hovered or open items."
+    },
+    "link": {
+      "$value": "{primitive.lilac.600}",
+      "$description": "Links in running text."
+    },
+    "focus": {
+      "$value": "{primitive.lilac.600}",
+      "$description": "Keyboard focus ring."
+    },
+    "highlight": {
+      "$value": "{primitive.butter.200}",
+      "$description": "Butter glows: emphasis and illustration. Never signals something clickable."
+    },
+    "on-highlight": {
+      "$value": "{primitive.brown.800}",
+      "$description": "Text on a highlight."
+    },
+    "danger": {
+      "$value": "{primitive.red.600}",
+      "$description": "Error text."
+    },
+    "success": {
+      "$value": "{primitive.green.600}",
+      "$description": "Success text."
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$value": "0 1px 2px rgb(59 42 32 / 0.08), 0 8px 24px rgb(59 42 32 / 0.12)"
+    }
+  }
+}
