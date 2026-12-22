@@ -30,3 +30,4 @@ app/styles/generated
 test-results
 playwright-report
 figma/dist
+storybook-static

@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['build', '.react-router', 'app/styles/generated', 'figma/dist']),
+  globalIgnores(['build', '.react-router', 'app/styles/generated', 'figma/dist', 'storybook-static']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -20,8 +20,8 @@ export default defineConfig([
     },
   },
   {
-    // Route modules export more than components, and React Router handles their HMR.
-    files: ['app/root.tsx', 'app/routes/**/*.tsx'],
+    // Stories and route modules export more than components, and their frameworks handle HMR.
+    files: ['app/root.tsx', 'app/routes/**/*.tsx', '**/*.stories.tsx', '.storybook/**'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
 ])

@@ -1,0 +1,22 @@
+.drawing {
+  --ink: var(--color-text);
+  --paper: var(--color-surface);
+  --lilac: var(--color-action);
+  --butter: var(--color-highlight);
+}
+
+.drawing > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  border: var(--border-width-thick) dashed var(--color-border-control);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}

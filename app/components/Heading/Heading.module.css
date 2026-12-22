@@ -1,0 +1,24 @@
+.heading {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-leading-tight);
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+
+.size-lg {
+  font-size: var(--font-size-lg);
+}
+
+.size-xl {
+  font-size: var(--font-size-xl);
+}
+
+.size-2xl {
+  font-size: var(--font-size-2xl);
+}
+
+.size-3xl {
+  font-size: var(--font-size-3xl);
+  letter-spacing: -0.02em;
+}

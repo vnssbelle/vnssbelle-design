@@ -1,0 +1,6 @@
+.footer {
+  width: 100%;
+  max-width: calc(var(--size-page) + 2 * var(--space-6));
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-6);
+}

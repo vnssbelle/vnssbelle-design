@@ -1,0 +1,36 @@
+.block {
+  overflow: hidden;
+  border: var(--border-width-thin) solid var(--color-border-control);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.pre {
+  overflow-x: auto;
+  padding: var(--space-4);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  tab-size: 2;
+}
+
+.pre:focus-visible {
+  outline-offset: -3px;
+}
+
+.pre code {
+  font: inherit;
+}

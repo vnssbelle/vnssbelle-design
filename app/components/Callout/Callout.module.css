@@ -1,0 +1,44 @@
+.callout {
+  display: flex;
+  gap: var(--space-3);
+  max-width: var(--size-prose);
+  padding: var(--space-4);
+  border: var(--border-width-thin) solid var(--color-border-control);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  height: calc(1em * var(--font-leading-body));
+}
+
+.title {
+  font-weight: var(--font-weight-bold);
+}
+
+.highlight {
+  /* Butter stays pale in every look, so links and focus rings use its own ink. */
+  --color-link: var(--color-on-highlight);
+  --color-focus: var(--color-on-highlight);
+
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+}
+
+.success {
+  border-color: var(--color-success);
+}
+
+.success :is(.icon, .title) {
+  color: var(--color-success);
+}
+
+.danger {
+  border-color: var(--color-danger);
+}
+
+.danger :is(.icon, .title) {
+  color: var(--color-danger);
+}

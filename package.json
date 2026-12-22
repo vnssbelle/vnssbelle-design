@@ -13,7 +13,10 @@
     "contrast": "node scripts/check-contrast.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "figma": "npm run tokens && node scripts/build-figma.ts"
+    "figma": "npm run tokens && node scripts/build-figma.ts",
+    "storybook": "npm run tokens && storybook dev -p 6006",
+    "build:storybook": "npm run tokens && storybook build",
+    "build:all": "npm run build && storybook build"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -33,6 +36,9 @@
     "@playwright/test": "^1.66.1",
     "@react-router/dev": "^8.5.5",
     "@react-router/node": "^8.5.5",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/react-vite": "^11.0.7",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
@@ -47,6 +53,7 @@
     "globals": "^17.15.0",
     "remark-frontmatter": "^5.0.0",
     "remark-mdx-frontmatter": "^6.0.0",
+    "storybook": "^11.0.7",
     "style-dictionary": "^5.8.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",

@@ -57,5 +57,8 @@
     "raised": {
       "$value": "none"
     }
+  },
+  "scrim": {
+    "$value": "rgb(0 0 0 / 0.85)"
   }
 }

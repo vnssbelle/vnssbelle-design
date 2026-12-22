@@ -42,3 +42,16 @@
 .secondary:hover:not(:disabled) {
   background: var(--color-selected);
 }
+
+.quiet {
+  padding-inline: var(--space-3);
+  border: var(--border-width-thin) solid var(--color-border-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: var(--font-weight-regular);
+}
+
+.quiet:hover:not(:disabled),
+.quiet[data-popup-open] {
+  background: var(--color-selected);
+}

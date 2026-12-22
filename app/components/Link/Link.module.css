@@ -1,0 +1,20 @@
+.link {
+  color: var(--color-link);
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link:hover {
+  text-decoration-thickness: 0.15em;
+}
+
+.external {
+  display: inline-block;
+  margin-inline-start: 0.25em;
+  vertical-align: -0.2em;
+}
+
+.external svg {
+  width: 1em;
+  height: 1em;
+}

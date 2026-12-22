@@ -20,6 +20,10 @@ for (const look of looks) {
       await page.emulateMedia({ ...look, reducedMotion: 'reduce' })
       await page.goto(route)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      // Make sure the scan really covers the look it claims to.
+      const html = page.locator('html')
+      await expect(html).toHaveAttribute('data-theme', look.colorScheme)
+      await expect(html).toHaveAttribute('data-contrast', look.contrast === 'more' ? 'high' : 'standard')
       await page.getByRole('button', { name: 'Appearance' }).click()
       await expect(page.getByRole('dialog')).toBeVisible()
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
@@ -68,9 +72,8 @@ test('system settings are followed live', async ({ page }) => {
 })
 
 test.describe('without JavaScript', () => {
-  test.use({ javaScriptEnabled: false })
+  test.use({ javaScriptEnabled: false, colorScheme: 'dark' })
   test('the system look and page content still arrive', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'dark' })
     await page.goto('/work/sample-study/')
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(33, 24, 19)')
     await expect(page.getByRole('heading', { name: 'The problem' })).toBeVisible()

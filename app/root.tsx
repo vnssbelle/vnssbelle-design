@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
+import { SiteFooter } from './components/SiteFooter/SiteFooter'
 import { SiteHeader } from './components/SiteHeader/SiteHeader'
 import { SkipLink } from './components/SkipLink/SkipLink'
 import { appearanceScript } from './lib/theme'
@@ -23,6 +24,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <main id="main" tabIndex={-1}>
           {children}
         </main>
+        <SiteFooter />
         <ScrollRestoration />
         <Scripts />
       </body>

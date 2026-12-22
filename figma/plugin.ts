@@ -573,7 +573,7 @@ async function documentComponents(
   const node = await section(
     board,
     'Components',
-    'The two parts built in code so far. The editable originals sit to the right of this board.',
+    'Two core parts to design with. The editable originals sit to the right of this board. The full library lives in Storybook.',
   )
   await text(node, 'Button', 'Heading/H3')
   const buttons = stack('Button examples', 'HORIZONTAL', 16)
