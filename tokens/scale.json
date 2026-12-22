@@ -118,6 +118,12 @@
     },
     "prose": {
       "$value": "42rem"
+    },
+    "sidebar": {
+      "$value": "18rem"
+    },
+    "top-bar": {
+      "$value": "4rem"
     }
   },
   "duration": {

@@ -1,4 +1,5 @@
-@media (max-width: 40rem) {
+/* The top bar has room for the icon only. Matches SiteSidebar. */
+@media (width < 64rem) {
   .triggerText {
     position: absolute;
     width: 1px;

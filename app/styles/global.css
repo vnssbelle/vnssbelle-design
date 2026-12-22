@@ -3,10 +3,36 @@
 @import './reset.css';
 @import './generated/tokens.css';
 
-body {
+/* Keep whatever is scrolled to or focused clear of the sticky top bar. */
+html {
+  scroll-padding-top: calc(var(--size-top-bar) + var(--space-4));
+}
+
+.shell {
   display: flex;
   flex-direction: column;
   min-height: 100svh;
+}
+
+.shell-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Matches SiteSidebar, which is a top bar below this width. */
+@media (width >= 64rem) {
+  html {
+    scroll-padding-top: var(--space-8);
+  }
+
+  .shell {
+    flex-direction: row;
+  }
+}
+
+body {
   background: var(--color-canvas);
   color: var(--color-text);
   font-family: var(--font-family-body);
@@ -22,6 +48,7 @@ main {
   padding: var(--space-12) var(--space-6) var(--space-24);
 }
 
+:is(main, h2):focus:not(:focus-visible),
 main:focus {
   outline: none;
 }

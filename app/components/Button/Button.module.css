@@ -9,6 +9,7 @@
   border-radius: var(--radius-md);
   font-weight: var(--font-weight-bold);
   line-height: var(--font-leading-snug);
+  text-decoration: none;
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-out),

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from './fixtures.ts'
 
-const routes = ['/', '/work', '/work/sample-study', '/system', '/about']
+const routes = ['/', '/work', '/work/sample-study', '/system', '/contact']
 const looks = [
   { colorScheme: 'light', contrast: 'no-preference' },
   { colorScheme: 'dark', contrast: 'no-preference' },
@@ -95,7 +95,7 @@ test('the skip link is first and moves focus to the content', async ({ page }) =
   await expect(page.locator('main')).toBeFocused()
 })
 
-for (const width of [320, 1280]) {
+for (const width of [320, 768, 1024, 1280]) {
   test(`nothing overflows sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })
     for (const route of routes) {
@@ -107,3 +107,31 @@ for (const width of [320, 1280]) {
     }
   })
 }
+
+test('the sidebar stays in view on desktop and the top bar does on a phone', async ({ page }) => {
+  for (const viewport of [
+    { width: 1280, height: 500 },
+    { width: 390, height: 500 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await page.goto('/system')
+    await page.mouse.wheel(0, 700)
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300)
+    await expect(page.getByRole('link', { name: 'Work', exact: true })).toBeInViewport()
+    await expect(page.getByRole('banner')).toBeInViewport()
+  }
+})
+
+test('About goes to its section and moves focus, from Home and from elsewhere', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 500 })
+  const heading = page.getByRole('heading', { name: 'About', exact: true })
+  for (const start of ['/', '/work']) {
+    for (const name of ['About', 'About me']) {
+      await page.goto(start)
+      await page.getByRole('link', { name, exact: true }).click()
+      await expect(page).toHaveURL(/\/#about$/)
+      await expect(heading).toBeFocused()
+      await expect(heading).toBeInViewport()
+    }
+  }
+})

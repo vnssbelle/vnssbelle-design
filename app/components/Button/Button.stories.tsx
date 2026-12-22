@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Icon } from '../Icon/Icon'
-import { Button } from './Button'
+import { Button, ButtonLink } from './Button'
 
 const meta = {
   title: 'Actions/Button',
@@ -24,3 +24,4 @@ export const WithIcon: Story = {
     ),
   },
 }
+export const AsALink: Story = { render: () => <ButtonLink to="/work">See the work</ButtonLink> }
