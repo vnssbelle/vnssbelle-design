@@ -14,6 +14,7 @@ type Story = StoryObj<typeof meta>
 export const Primary: Story = {}
 export const Secondary: Story = { args: { variant: 'secondary' } }
 export const Quiet: Story = { args: { variant: 'quiet' } }
+export const TextOnly: Story = { args: { variant: 'text' } }
 export const Disabled: Story = { args: { disabled: true } }
 export const WithIcon: Story = {
   args: {

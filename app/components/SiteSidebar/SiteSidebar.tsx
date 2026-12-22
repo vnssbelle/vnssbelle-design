@@ -1,26 +1,23 @@
 import { Link, NavLink } from 'react-router'
 import { site } from '../../../content/site'
+import { cx } from '../../lib/cx'
 import { glideToSection } from '../../lib/smooth-scroll'
 import { AppearanceMenu } from '../AppearanceMenu/AppearanceMenu'
-import { ButtonLink } from '../Button/Button'
-import { Text } from '../Text/Text'
+import { ContactLinks } from '../ContactLinks/ContactLinks'
+import { Intro } from '../Intro/Intro'
+import { Logo } from '../Logo/Logo'
+import { MainActions } from '../MainActions/MainActions'
 import styles from './SiteSidebar.module.css'
-
-const { talk, about } = site.actions
 
 /** A sidebar on wide screens, and a slim top bar on narrow ones. */
 export function SiteSidebar() {
   return (
     <header className={styles.sidebar}>
-      <div>
-        <Link to="/" className={styles.wordmark}>
-          {site.name}
-        </Link>
-        <Text tone="muted" className={styles.wideOnly}>
-          {site.title}
-        </Text>
-      </div>
-      <nav aria-label="Main">
+      <Link to="/" className={styles.logo}>
+        <Logo />
+      </Link>
+      {/* The sidebar's buttons and the work beside it do this job on wide screens. */}
+      <nav aria-label="Main" className={styles.narrowOnly}>
         <ul className={styles.links}>
           {site.nav.map(({ to, label }) => (
             <li key={to}>
@@ -38,13 +35,16 @@ export function SiteSidebar() {
           ))}
         </ul>
       </nav>
-      <div className={`${styles.actions} ${styles.wideOnly}`}>
-        <ButtonLink to={talk.to}>{talk.label}</ButtonLink>
-        <ButtonLink variant="secondary" to={about.to} onClick={() => glideToSection(about.to)}>
-          {about.label}
-        </ButtonLink>
+      <div className={styles.wideOnly}>
+        <Intro />
+      </div>
+      <div className={cx(styles.actions, styles.wideOnly)}>
+        <MainActions />
       </div>
       <div className={styles.end}>
+        <div className={styles.wideOnly}>
+          <ContactLinks />
+        </div>
         <AppearanceMenu />
       </div>
     </header>

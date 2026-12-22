@@ -1,0 +1,11 @@
+.intro {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.title {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-leading-tight);
+  text-wrap: balance;
+}

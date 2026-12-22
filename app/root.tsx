@@ -24,7 +24,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <SiteSidebar />
           <div className="shell-content">
             <main id="main" tabIndex={-1}>
-              {children}
+              <div className="page">{children}</div>
             </main>
             <SiteFooter />
           </div>

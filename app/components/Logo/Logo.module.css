@@ -1,0 +1,9 @@
+.logo {
+  width: auto;
+  height: 100%;
+  color: var(--color-text);
+}
+
+.star {
+  color: var(--color-action);
+}

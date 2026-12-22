@@ -95,7 +95,7 @@ test('the skip link is first and moves focus to the content', async ({ page }) =
   await expect(page.locator('main')).toBeFocused()
 })
 
-for (const width of [320, 768, 1024, 1280]) {
+for (const width of [320, 360, 768, 1024, 1280]) {
   test(`nothing overflows sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })
     for (const route of routes) {
@@ -115,23 +115,38 @@ test('the sidebar stays in view on desktop and the top bar does on a phone', asy
   ]) {
     await page.setViewportSize(viewport)
     await page.goto('/system')
+    // Over the page itself: in a window this short, the sidebar scrolls separately.
+    await page.mouse.move(viewport.width - 50, 300)
     await page.mouse.wheel(0, 700)
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300)
-    await expect(page.getByRole('link', { name: 'Work', exact: true })).toBeInViewport()
+    await expect(page.getByRole('link', { name: 'Vanessabelle Vasallo' })).toBeInViewport()
     await expect(page.getByRole('banner')).toBeInViewport()
   }
 })
 
 test('About goes to its section and moves focus, from Home and from elsewhere', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 500 })
   const heading = page.getByRole('heading', { name: 'About', exact: true })
   for (const start of ['/', '/work']) {
-    for (const name of ['About', 'About me']) {
+    // The top bar's link on phones, and the sidebar's button on desktop.
+    for (const [name, width] of [['About', 390], ['About Me', 1280]] as const) {
+      await page.setViewportSize({ width, height: 500 })
       await page.goto(start)
       await page.getByRole('link', { name, exact: true }).click()
       await expect(page).toHaveURL(/\/#about$/)
       await expect(heading).toBeFocused()
       await expect(heading).toBeInViewport()
+    }
+  }
+})
+
+test('the intro and main actions show in exactly one place at every width', async ({ page }) => {
+  await page.goto('/')
+  const summary = page.getByText('I design solutions').filter({ visible: true })
+  for (const width of [390, 768, 1023, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    await expect(summary, `summary at ${width}px`).toHaveCount(1)
+    for (const name of ['Let’s talk', 'About Me']) {
+      await expect(page.getByRole('link', { name, exact: true }), `${name} at ${width}px`).toHaveCount(1)
     }
   }
 })

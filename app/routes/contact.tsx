@@ -2,7 +2,7 @@ import { Heading } from '../components/Heading/Heading'
 import { Stack } from '../components/Stack/Stack'
 import { Text } from '../components/Text/Text'
 
-export const meta = () => [{ title: "Let's talk · vnssbelle" }]
+export const meta = () => [{ title: "Let's talk · Vanessabelle Vasallo" }]
 
 export default function Contact() {
   return (

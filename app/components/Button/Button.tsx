@@ -4,8 +4,8 @@ import { cx } from '../../lib/cx'
 import styles from './Button.module.css'
 
 interface ButtonProps extends ComponentProps<'button'> {
-  /** One `primary` per view. `quiet` suits toolbars and small tools. */
-  variant?: 'primary' | 'secondary' | 'quiet'
+  /** One `primary` per view. `quiet` suits toolbars, `text` sits beside links. */
+  variant?: 'primary' | 'secondary' | 'quiet' | 'text'
 }
 
 export function Button({

@@ -56,3 +56,16 @@
 .quiet[data-popup-open] {
   background: var(--color-selected);
 }
+
+.text {
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font-weight: var(--font-weight-regular);
+}
+
+.text:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

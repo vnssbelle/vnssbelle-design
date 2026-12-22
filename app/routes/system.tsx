@@ -3,7 +3,7 @@ import { contrastRatio } from '../lib/contrast'
 import { looks, type Look, type SemanticToken } from '../styles/generated/tokens'
 import styles from './system.module.css'
 
-export const meta = () => [{ title: 'System · vnssbelle' }]
+export const meta = () => [{ title: 'System · Vanessabelle Vasallo' }]
 
 const panels: { look: Look; name: string; theme: string; contrast: string }[] = [
   { look: 'light', name: 'Light', theme: 'light', contrast: 'standard' },

@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 
-export const meta = () => [{ title: 'Page not found · vnssbelle' }]
+export const meta = () => [{ title: 'Page not found · Vanessabelle Vasallo' }]
 
 export default function NotFound() {
   return (

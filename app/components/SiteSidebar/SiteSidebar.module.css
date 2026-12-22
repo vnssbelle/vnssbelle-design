@@ -9,22 +9,13 @@
   min-height: var(--size-top-bar);
   padding: var(--space-2) var(--space-4);
   border-block-end: var(--border-width-thin) solid var(--color-border);
-  background: var(--color-surface);
+  background: var(--color-canvas);
 }
 
-.sidebar > nav {
-  margin-inline-start: auto;
-}
-
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--size-target);
-  color: var(--color-text);
-  font-family: var(--font-family-heading);
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-bold);
-  text-decoration: none;
+.logo {
+  display: block;
+  height: var(--size-target);
+  margin-inline-end: auto;
 }
 
 .links {
@@ -65,26 +56,27 @@
     align-items: stretch;
     align-self: flex-start;
     gap: var(--space-8);
-    width: var(--size-sidebar);
+    width: clamp(20rem, 25vw, var(--size-sidebar));
     height: 100svh;
     /* On short windows the sidebar scrolls, so nothing is cut off. */
     overflow-y: auto;
-    padding: var(--space-8) var(--space-6);
-    border-block-end: 0;
-    border-inline-end: var(--border-width-thin) solid var(--color-border);
+    padding: var(--space-12) var(--space-4) var(--space-12) var(--space-8);
+    border: 0;
   }
 
-  .sidebar > nav {
-    margin-inline-start: 0;
+  .logo {
+    flex: none;
+    height: auto;
+    margin: 0;
   }
 
-  .links {
-    flex-direction: column;
-    gap: var(--space-1);
+  .logo > svg {
+    width: 100%;
+    height: auto;
   }
 
-  .link {
-    padding-inline: var(--space-3);
+  .narrowOnly {
+    display: none;
   }
 
   .wideOnly {
@@ -92,11 +84,23 @@
   }
 
   .actions {
-    display: grid;
-    gap: var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
   }
 
   .end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
     margin-block-start: auto;
+  }
+}
+
+@media (width >= 90rem) {
+  .sidebar {
+    padding-inline-start: var(--space-16);
   }
 }

@@ -1,7 +1,7 @@
 import { Card } from '../components/Card/Card'
 import { caseStudies } from '../lib/case-studies'
 
-export const meta = () => [{ title: 'Work · vnssbelle' }]
+export const meta = () => [{ title: 'Work · Vanessabelle Vasallo' }]
 
 export default function Work() {
   return (

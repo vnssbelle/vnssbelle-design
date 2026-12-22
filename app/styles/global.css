@@ -21,6 +21,11 @@ html {
   min-width: 0;
 }
 
+/* Lets sections respond to the space they really have beside the sidebar. */
+.page {
+  container-type: inline-size;
+}
+
 /* Matches SiteSidebar, which is a top bar below this width. */
 @media (width >= 64rem) {
   html {
@@ -29,6 +34,24 @@ html {
 
   .shell {
     flex-direction: row;
+    max-width: var(--size-shell);
+    margin-inline: auto;
+  }
+
+  .shell-content > main {
+    max-width: none;
+    padding: var(--space-12) var(--space-8);
+  }
+
+  .shell-content > footer {
+    max-width: none;
+    padding-inline: var(--space-8);
+  }
+}
+
+@media (width >= 90rem) {
+  .shell-content > :is(main, footer) {
+    padding-inline-end: var(--space-16);
   }
 }
 

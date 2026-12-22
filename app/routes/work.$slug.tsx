@@ -6,10 +6,10 @@ export const meta = ({ params }: Route.MetaArgs) => {
   const study = findCaseStudy(params.slug)
   return study
     ? [
-        { title: `${study.title} · vnssbelle` },
+        { title: `${study.title} · Vanessabelle Vasallo` },
         { name: 'description', content: study.summary },
       ]
-    : [{ title: 'Page not found · vnssbelle' }]
+    : [{ title: 'Page not found · Vanessabelle Vasallo' }]
 }
 
 export default function CaseStudyPage({ params }: Route.ComponentProps) {

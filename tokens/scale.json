@@ -120,10 +120,13 @@
       "$value": "42rem"
     },
     "sidebar": {
-      "$value": "18rem"
+      "$value": "27.5rem"
     },
     "top-bar": {
       "$value": "4rem"
+    },
+    "shell": {
+      "$value": "110rem"
     }
   },
   "duration": {

@@ -1,0 +1,17 @@
+.intro {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* The sidebar shows all of this from this width. */
+@media (width >= 64rem) {
+  .intro {
+    display: none;
+  }
+}
