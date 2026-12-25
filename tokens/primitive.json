@@ -11,6 +11,9 @@
       "0": {
         "$value": "#FFFDF8"
       },
+      "25": {
+        "$value": "#FDFBF6"
+      },
       "50": {
         "$value": "#FBF6EA"
       },

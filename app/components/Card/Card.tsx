@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link as RouterLink } from 'react-router'
+import { cx } from '../../lib/cx'
 import { Heading, type HeadingLevel } from '../Heading/Heading'
 import { Icon } from '../Icon/Icon'
 import { Tag } from '../Tag/Tag'
@@ -15,11 +16,13 @@ interface CardProps {
   media?: ReactNode
   /** Makes the whole card pressable, while screen readers still hear one tidy link. */
   to?: string
+  /** For things in progress. Say what it means in the summary too. */
+  dashed?: boolean
 }
 
-export function Card({ title, headingLevel = 2, summary, tags = [], media, to }: CardProps) {
+export function Card({ title, headingLevel = 2, summary, tags = [], media, to, dashed }: CardProps) {
   return (
-    <article className={styles.card}>
+    <article className={cx(styles.card, dashed && styles.dashed)}>
       {media && <div className={styles.media}>{media}</div>}
       <div className={styles.body}>
         <Heading level={headingLevel} size="xl">

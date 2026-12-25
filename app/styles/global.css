@@ -14,6 +14,15 @@ html {
   min-height: 100svh;
 }
 
+/* A faint paper grain. High contrast stays perfectly flat. */
+:root:not([data-contrast='high']) {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 .4 0 0 0 -.19'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+.shell {
+  background: var(--grain, none);
+}
+
 .shell-content {
   display: flex;
   flex: 1;
@@ -29,18 +38,25 @@ html {
 /* Matches SiteSidebar, which is a top bar below this width. */
 @media (width >= 64rem) {
   html {
-    scroll-padding-top: var(--space-8);
+    scroll-padding-top: var(--size-topline);
   }
 
   .shell {
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: clamp(14rem, 25vw, var(--size-sidebar)) minmax(0, 1fr);
     max-width: var(--size-shell);
     margin-inline: auto;
   }
 
+  /* SiteSidebar puts its top line over the space this leaves. */
+  .shell-content {
+    grid-area: 1 / 2;
+    padding-block-start: var(--size-topline);
+  }
+
   .shell-content > main {
     max-width: none;
-    padding: var(--space-12) var(--space-8);
+    padding: 0 var(--space-8) var(--space-12);
   }
 
   .shell-content > footer {

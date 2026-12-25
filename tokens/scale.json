@@ -123,10 +123,13 @@
       "$value": "27.5rem"
     },
     "top-bar": {
-      "$value": "4rem"
+      "$value": "7rem"
     },
     "shell": {
       "$value": "110rem"
+    },
+    "topline": {
+      "$value": "9rem"
     }
   },
   "duration": {

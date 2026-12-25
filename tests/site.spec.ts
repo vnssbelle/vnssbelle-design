@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from './fixtures.ts'
 
-const routes = ['/', '/work', '/work/sample-study', '/system', '/contact']
+const routes = ['/', '/work/sample-study', '/system', '/journey', '/about']
 const looks = [
   { colorScheme: 'light', contrast: 'no-preference' },
   { colorScheme: 'dark', contrast: 'no-preference' },
@@ -19,6 +19,8 @@ for (const look of looks) {
       })
       await page.emulateMedia({ ...look, reducedMotion: 'reduce' })
       await page.goto(route)
+      // axe can't judge text over an image, even a faint grain, and would skip it.
+      await page.addStyleTag({ content: ':root:root:root { --grain: none }' })
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       // Make sure the scan really covers the look it claims to.
       const html = page.locator('html')
@@ -120,33 +122,39 @@ test('the sidebar stays in view on desktop and the top bar does on a phone', asy
     await page.mouse.wheel(0, 700)
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300)
     await expect(page.getByRole('link', { name: 'Vanessabelle Vasallo' })).toBeInViewport()
-    await expect(page.getByRole('banner')).toBeInViewport()
+    await expect(page.getByRole('link', { name: 'Journey' })).toBeInViewport()
+    await expect(page.getByRole('button', { name: 'Ask about me' })).toBeInViewport()
   }
 })
 
-test('About goes to its section and moves focus, from Home and from elsewhere', async ({ page }) => {
-  const heading = page.getByRole('heading', { name: 'About', exact: true })
-  for (const start of ['/', '/work']) {
-    // The top bar's link on phones, and the sidebar's button on desktop.
-    for (const [name, width] of [['About', 390], ['About Me', 1280]] as const) {
-      await page.setViewportSize({ width, height: 500 })
-      await page.goto(start)
-      await page.getByRole('link', { name, exact: true }).click()
-      await expect(page).toHaveURL(/\/#about$/)
-      await expect(heading).toBeFocused()
-      await expect(heading).toBeInViewport()
-    }
-  }
-})
-
-test('the intro and main actions show in exactly one place at every width', async ({ page }) => {
-  await page.goto('/')
-  const summary = page.getByText('I design solutions').filter({ visible: true })
-  for (const width of [390, 768, 1023, 1024, 1280]) {
+test('the menu opens each page and marks where you are', async ({ page }) => {
+  const nav = page.getByRole('navigation', { name: 'Main' })
+  for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 800 })
-    await expect(summary, `summary at ${width}px`).toHaveCount(1)
-    for (const name of ['Let’s talk', 'About Me']) {
-      await expect(page.getByRole('link', { name, exact: true }), `${name} at ${width}px`).toHaveCount(1)
+    await page.goto('/work/sample-study')
+    await expect(nav.locator('[aria-current]')).toHaveText('Work')
+    for (const [name, path] of [['Journey', '/journey'], ['About', '/about'], ['Work', '/']]) {
+      await nav.getByRole('link', { name }).click()
+      await expect(page).toHaveURL(path)
+      await expect(page.getByRole('heading', { level: 1, name })).toBeAttached()
+      await expect(nav.locator('[aria-current]')).toHaveText(name)
     }
   }
+})
+
+test('the follower labels work tiles, and stays away when motion is unwelcome', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  const label = page.getByText('View project')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Design system' }).hover()
+  await expect(label).toHaveCount(0)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.mouse.move(1000, 300)
+  await expect(label).toBeVisible()
+  await page.mouse.move(1000, 60)
+  await expect(label).toHaveCount(0)
+  // It never gets in the way of the tile itself.
+  await page.mouse.click(1100, 300)
+  await expect(page).toHaveURL('/system')
 })

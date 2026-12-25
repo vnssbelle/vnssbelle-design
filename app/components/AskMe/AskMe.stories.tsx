@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { MainActions } from './MainActions'
+import { AskMe } from './AskMe'
 
-const meta = { title: 'Site/MainActions', component: MainActions } satisfies Meta<typeof MainActions>
+const meta = {
+  title: 'Site/AskMe',
+  component: AskMe,
+} satisfies Meta<typeof AskMe>
 
 export default meta
 type Story = StoryObj<typeof meta>

@@ -9,6 +9,12 @@
     transform var(--duration-spring) var(--ease-spring);
 }
 
+.dashed {
+  border-color: var(--color-border-control);
+  border-style: dashed;
+  background: none;
+}
+
 .card:has(.link) {
   border-color: var(--color-border-control);
 }
@@ -29,6 +35,7 @@
 
 .body {
   display: grid;
+  align-content: start;
   gap: var(--space-3);
   padding: var(--space-6);
 }

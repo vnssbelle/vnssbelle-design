@@ -1,5 +1,6 @@
-import { useEffect, type ReactNode } from 'react'
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router'
+import type { ReactNode } from 'react'
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
+import { Follower } from './components/Follower/Follower'
 import { SiteFooter } from './components/SiteFooter/SiteFooter'
 import { SiteSidebar } from './components/SiteSidebar/SiteSidebar'
 import { SkipLink } from './components/SkipLink/SkipLink'
@@ -29,6 +30,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <SiteFooter />
           </div>
         </div>
+        <Follower />
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -37,13 +39,5 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function Root() {
-  const { hash, key } = useLocation()
-
-  // Links to a section scroll by themselves. Move focus too, so that keyboard
-  // and screen reader users continue from there.
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.focus({ preventScroll: true })
-  }, [hash, key])
-
   return <Outlet />
 }

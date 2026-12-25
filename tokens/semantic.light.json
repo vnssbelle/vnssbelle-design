@@ -2,7 +2,7 @@
   "color": {
     "$type": "color",
     "canvas": {
-      "$value": "{primitive.cream.50}",
+      "$value": "{primitive.cream.25}",
       "$description": "The page itself. Cream holds about 85–90% of any view."
     },
     "surface": {

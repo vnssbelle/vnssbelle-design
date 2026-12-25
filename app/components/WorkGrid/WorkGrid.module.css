@@ -5,6 +5,10 @@
 }
 
 .tile {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
   padding: var(--space-6);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -14,6 +18,36 @@
 .large,
 .tall {
   grid-row: span 2;
+}
+
+.tile:has(.link:hover) {
+  border-color: var(--color-link);
+}
+
+.tile:has(.link:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-link);
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+/* The whole tile is pressable. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 /* Widths are of the main area (see global.css), not of the window. */

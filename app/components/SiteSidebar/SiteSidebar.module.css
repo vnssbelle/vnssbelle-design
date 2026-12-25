@@ -1,92 +1,142 @@
-/* Narrow: a top bar. */
-.sidebar {
+/* Narrow: one top bar. The two groups dissolve into its grid. */
+.header {
   position: sticky;
   inset-block-start: 0;
   z-index: var(--layer-menu);
-  display: flex;
+  display: grid;
+  grid-template:
+    'name appearance ask' auto
+    'title appearance ask' auto
+    'nav nav nav' auto / 1fr auto auto;
   align-items: center;
-  gap: var(--space-1);
-  min-height: var(--size-top-bar);
-  padding: var(--space-2) var(--space-4);
+  column-gap: var(--space-2);
+  padding: var(--space-3) var(--space-6) 0;
   border-block-end: var(--border-width-thin) solid var(--color-border);
-  background: var(--color-canvas);
+  background: var(--grain, none) var(--color-canvas);
 }
 
-.logo {
-  display: block;
-  height: var(--size-target);
-  margin-inline-end: auto;
+.sidebar,
+.topline,
+.end {
+  display: contents;
 }
 
-.links {
-  display: flex;
+.contact {
+  display: none;
 }
 
-.link {
-  display: flex;
-  align-items: center;
-  min-height: var(--size-target);
-  padding-inline: var(--space-2);
-  border-radius: var(--radius-sm);
+.name {
+  grid-area: name;
   color: var(--color-text);
   text-decoration: none;
 }
 
+.topline .title {
+  grid-area: title;
+  font-size: var(--font-size-sm);
+}
+
+.nav {
+  grid-area: nav;
+}
+
+.appearance {
+  grid-area: appearance;
+}
+
+.ask {
+  grid-area: ask;
+  /* Line the star itself up with the edge, not its larger press area. */
+  margin-inline-end: calc((var(--size-target) - 1.25rem) / -2);
+}
+
+.links {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-target);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
 .link:hover {
-  background: var(--color-selected);
+  color: var(--color-text);
 }
 
-.link[aria-current='page'] {
-  background: var(--color-selected);
-  font-weight: var(--font-weight-bold);
+.link[aria-current] {
+  color: var(--color-text);
   text-decoration: underline;
-  text-decoration-color: var(--color-link);
-  text-decoration-thickness: var(--border-width-thick);
+  text-decoration-thickness: var(--border-width-thin);
+  text-underline-offset: 0.45em;
 }
 
-.wideOnly {
-  display: none;
+/* The smallest phones have no room for the title on one line. */
+@media (width < 22.5rem) {
+  .topline .title {
+    display: none;
+  }
 }
 
-/* Wide: a sidebar. global.css and AppearanceMenu switch at the same width. */
+/* Wide: the groups come apart, and .shell in global.css places them. */
 @media (width >= 64rem) {
+  .header {
+    display: contents;
+  }
+
   .sidebar {
-    flex: none;
+    position: sticky;
+    inset-block-start: 0;
+    grid-area: 1 / 1;
+    align-self: start;
+    display: flex;
     flex-direction: column;
-    align-items: stretch;
-    align-self: flex-start;
-    gap: var(--space-8);
-    width: clamp(20rem, 25vw, var(--size-sidebar));
+    align-items: flex-start;
     height: 100svh;
     /* On short windows the sidebar scrolls, so nothing is cut off. */
     overflow-y: auto;
-    padding: var(--space-12) var(--space-4) var(--space-12) var(--space-8);
-    border: 0;
+    padding: var(--space-8) var(--space-4) var(--space-12) var(--space-8);
   }
 
-  .logo {
-    flex: none;
-    height: auto;
-    margin: 0;
-  }
-
-  .logo > svg {
-    width: 100%;
-    height: auto;
-  }
-
-  .narrowOnly {
-    display: none;
-  }
-
-  .wideOnly {
-    display: block;
-  }
-
-  .actions {
+  .topline {
+    position: sticky;
+    inset-block-start: 0;
+    grid-area: 1 / 2;
+    align-self: start;
+    z-index: var(--layer-menu);
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-8) var(--space-8) var(--space-3);
+    background: var(--grain, none) var(--color-canvas);
+  }
+
+  .name {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-height: var(--size-target);
+  }
+
+  .topline .title {
+    font-size: inherit;
+  }
+
+  /* The first link lines up with the top of the page content. */
+  .nav {
+    margin-block-start: calc(var(--size-topline) - var(--space-8) - var(--size-target));
+  }
+
+  .links {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .link {
+    min-height: 2.375rem;
   }
 
   .end {
@@ -95,12 +145,28 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2) var(--space-4);
+    width: 100%;
     margin-block-start: auto;
+    padding-block-start: var(--space-8);
+  }
+
+  .contact:not(:empty) {
+    display: block;
+    font-size: var(--font-size-sm);
+  }
+
+  .contact :is(a, button) {
+    color: var(--color-text);
+    font-size: inherit;
   }
 }
 
 @media (width >= 90rem) {
   .sidebar {
     padding-inline-start: var(--space-16);
+  }
+
+  .topline {
+    padding-inline-end: var(--space-16);
   }
 }

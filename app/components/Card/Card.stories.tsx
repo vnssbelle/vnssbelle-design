@@ -26,3 +26,6 @@ type Story = StoryObj<typeof meta>
 export const Pressable: Story = {}
 export const Static: Story = { args: { to: undefined } }
 export const WithDrawing: Story = { args: { media: <Illustration alt="Case study cover" /> } }
+export const Dashed: Story = {
+  args: { to: undefined, dashed: true, summary: 'Placeholder. This line says what dashed means.' },
+}
