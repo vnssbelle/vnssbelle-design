@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé · Vanessabelle Vasallo</title>
+<meta name="claude:search" content="An online résumé page for a design engineer and front-end developer, with a skills sidebar of pill tags, experience entries with bullet points, and a download button. Cream background with brown serif headings.">
+<meta name="description" content="Résumé of Vanessabelle Vasallo, Design Engineer and Front-End Developer (React, TypeScript).">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:28px 0 30px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(40px,5.5vw,64px);line-height:1}
+.hero p{font-size:17px;font-weight:500;margin-top:8px}
+.hero .contact{font-size:14px;color:var(--ink-2);margin-top:6px}
+.grid{display:grid;grid-template-columns:260px 1fr;gap:56px;padding:40px 0 20px}
+h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:28px;margin-bottom:14px}
+aside section+section{margin-top:34px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips li{list-style:none;font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:16px 0 8px}
+.label:first-of-type{margin-top:0}
+.summary{font-size:17px;margin-bottom:40px;max-width:680px}
+.job{padding:22px 0;border-top:1px solid var(--line)}
+.job-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.job h3{font-size:17px;font-weight:600}
+.dates{font-size:14px;color:var(--ink-2);white-space:nowrap}
+.org{font-size:15px;font-weight:500}
+.ctx{font-size:14px;color:var(--ink-2);font-style:italic;margin:2px 0 10px}
+.job ul{padding-left:18px;display:grid;gap:6px;font-size:15px}
+.job li::marker{color:var(--lilac-2)}
+.edu{margin-top:30px}
+@media (max-width:860px){.grid{grid-template-columns:1fr;gap:36px}aside{order:2}nav.links{gap:16px}}
+@media print{body::before,header.top,.hero .btn,footer{display:none}body{background:#fff}.grid{grid-template-columns:1fr;gap:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="./" aria-label="Vnssbelle Designs home"><img src="logo.svg" alt="Vnssbelle Designs"></a>
+    <nav class="links" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="resume.html" aria-current="page">Résumé</a>
+      <a href="https://www.linkedin.com/in/vnssbelle" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-label="Introduction">
+    <div>
+      <h1 class="serif">Vanessabelle Vasallo</h1>
+      <p>Design Engineer &amp; Front-End Developer · React, TypeScript</p>
+      <p class="contact">Winnipeg, MB (open to remote) · <a href="mailto:vnssbelle.design@gmail.com">vnssbelle.design@gmail.com</a> · <a href="https://www.linkedin.com/in/vnssbelle" target="_blank" rel="noopener">linkedin.com/in/vnssbelle</a></p>
+    </div>
+  </section>
+
+  <div class="grid">
+    <aside>
+      <section>
+        <h2>Skills</h2>
+        <p class="label">Languages &amp; frameworks</p>
+        <ul class="chips"><li>JavaScript (ES6+)</li><li>TypeScript</li><li>React</li><li>HTML5</li><li>CSS3</li></ul>
+        <p class="label">UI &amp; styling</p>
+        <ul class="chips"><li>Reusable components</li><li>Responsive design</li><li>Tailwind CSS</li><li>Sass/SCSS</li><li>Design systems</li><li>Design tokens</li><li>Theming</li><li>Storybook</li></ul>
+        <p class="label">Performance &amp; accessibility</p>
+        <ul class="chips"><li>Data-heavy UI performance</li><li>WCAG AA</li><li>AAA high-contrast</li><li>Accessibility audits</li></ul>
+        <p class="label">Collaboration &amp; tooling</p>
+        <ul class="chips"><li>Agile</li><li>Git (CLI)</li><li>GitHub</li><li>Bitbucket</li><li>Chromatic</li><li>Claude &amp; Cursor</li></ul>
+        <p class="label">Design</p>
+        <ul class="chips"><li>Figma</li><li>Prototyping</li><li>Adobe Creative Suite</li></ul>
+      </section>
+      <section>
+        <h2>Education</h2>
+        <p class="org">Digital Media Design, Web Development Major</p>
+        <p class="ctx" style="font-style:normal">Red River College · 2015 – 2017</p>
+      </section>
+    </aside>
+
+    <main>
+      <p class="summary">Design engineer moving into front-end development, with 8+ years in HTML5, CSS and JavaScript and 5+ years building and styling reusable React and TypeScript components in production for B2B learning SaaS. I set the Tailwind CSS design-system strategy for two new React apps and shipped accessible theming, and I start every feature by finding the problem that matters most.</p>
+
+      <h2>Experience</h2>
+      <article class="job">
+        <div class="job-head"><h3>UX/UI Designer (Design Engineering)</h3><span class="dates">Aug 2020 – Aug 2026</span></div>
+        <p class="org">Neovation Learning Solutions</p>
+        <p class="ctx">B2B learning SaaS: SmarterU, OttoLearn, JoySuite and JoySuite AI</p>
+        <ul>
+          <li>Built and styled reusable React and TypeScript components with Tailwind CSS for two new products, JoySuite and JoySuite AI, from token architecture to production UI.</li>
+          <li>Found and fixed performance bottlenecks on data-heavy screens with thousands of records, working with engineers to keep tables, filters and batch actions responsive.</li>
+          <li>Worked in an Agile pod with a full-stack developer and QA: opened and closed pull requests through the Git CLI, GitHub and Bitbucket, joined group code reviews, and tested and debugged features before release.</li>
+          <li>Used Storybook to document component states and keep code 1:1 with the design system before QA.</li>
+          <li>Implemented light and dark theming and accessibility fixes across the legacy SmarterU app, meeting WCAG AA, and designed high-contrast theme variants to AAA.</li>
+          <li>Built responsive, data-heavy UI: filtering, saved views, inline editing, CRUD-to-batch actions with undo, and multi-step review flows.</li>
+          <li>Helped move the team to an AI-first workflow, writing lean rules and guidance so Claude and Cursor followed the design system accurately without overloading model context.</li>
+          <li>Shipped features from direction to production alongside senior engineers: implementation, review, QA cycles and bug fixes.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="job-head"><h3>Volunteer UX/UI Designer</h3><span class="dates">Aug 2020 – 2021</span></div>
+        <p class="org">CanU Canada</p>
+        <p class="ctx">Non-profit mentorship and educational enrichment program for youth</p>
+        <ul><li>Redesigned the website for a Winnipeg non-profit mentoring youth in grades 5–12 and set a maintainable styling approach with the developer.</li></ul>
+      </article>
+      <article class="job">
+        <div class="job-head"><h3>Junior Web Developer</h3><span class="dates">May 2017 – Dec 2019</span></div>
+        <p class="org">Bounce Design Inc.</p>
+        <p class="ctx">Design and marketing agency</p>
+        <ul><li>Built custom WordPress themes from scratch in HTML, CSS and JavaScript, and maintained client sites after launch.</li></ul>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <span>© 2026 Vanessabelle Vasallo</span>
+    <span><a href="./">Portfolio coming soon</a></span>
+  </footer>
+</div>
+</body>
+</html>

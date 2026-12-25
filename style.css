@@ -1,0 +1,23 @@
+:root{--ink:#3c1e03;--ink-2:#6b4a2b;--cream:#fffbf3;--paper:#f7f0e4;--lilac:#d8c1f0;--lilac-2:#b395d3;--butter:#fff7a4;--line:#e6d9c6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Figtree',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;min-height:100vh;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .12 0 0 0 0 .01 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.serif{font-family:'Instrument Serif',Didot,serif;font-weight:400}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+.logo{display:block;color:var(--ink)}
+.logo img,.logo svg{display:block;height:46px;width:auto}
+nav.links{display:flex;gap:22px;font-size:15px;font-weight:500}
+nav.links a{text-decoration:none;padding-bottom:2px;border-bottom:1.5px solid transparent}
+nav.links a:hover,nav.links a[aria-current]{border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--ink);color:var(--cream)}
+.btn.ghost{background:transparent}
+.btn.ghost:hover{background:var(--butter)}
+.btn svg{width:16px;height:16px}
+:focus-visible{outline:2.5px solid var(--ink-2);outline-offset:3px;border-radius:6px}
+footer{padding:36px 0 40px;font-size:13px;color:var(--ink-2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
