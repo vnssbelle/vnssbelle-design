@@ -8,10 +8,9 @@ export const site = {
   summary:
     'I design solutions, build them in React alongside developers, and create the systems that power the rest of the product. Six years of turning static designs into polished, accessible, launch-ready features.',
 
-  // These appear once filled in. Both will be public, so use an email address
-  // you are happy to share.
-  linkedIn: '', // for example https://www.linkedin.com/in/your-name
-  email: '',
+  // Both are public. Leave one empty to hide it.
+  linkedIn: 'https://www.linkedin.com/in/vnssbelle',
+  email: 'vnssbelle.design@gmail.com',
 
   nav: [
     { label: 'Work', to: '/' },
