@@ -1,0 +1,30 @@
+.chapters {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.chapter {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.picture {
+  width: 12rem;
+}
+
+.words {
+  max-width: 32rem;
+}
+
+@container (width >= 34rem) {
+  .chapter {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(var(--space-8), 8cqi, var(--space-24));
+    align-items: center;
+  }
+
+  .picture {
+    width: 100%;
+    max-width: 18rem;
+  }
+}

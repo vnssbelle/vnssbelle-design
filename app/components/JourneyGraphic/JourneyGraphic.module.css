@@ -1,0 +1,41 @@
+.graphic {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  column-gap: 4%;
+  align-content: space-between;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+/* Brown edges keep butter and lilac visible on cream. */
+.cell {
+  aspect-ratio: 1;
+  border: var(--border-width-thin) solid var(--color-text);
+  border-radius: 20%;
+  forced-color-adjust: none;
+}
+
+.cell[data-shape='empty'] {
+  border-color: transparent;
+  border-radius: 50%;
+  background: var(--color-border);
+  scale: 0.25;
+}
+
+.cell[data-shape='square'] {
+  background: var(--color-text);
+}
+
+.cell[data-shape='butter-square'] {
+  background: var(--color-highlight);
+}
+
+.cell[data-shape='butter-circle'] {
+  border-radius: 50%;
+  background: var(--color-highlight);
+}
+
+.cell[data-shape='lilac-circle'] {
+  border-radius: 50%;
+  background: var(--color-action);
+}
