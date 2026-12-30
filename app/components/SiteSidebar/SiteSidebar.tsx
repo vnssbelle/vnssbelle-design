@@ -3,6 +3,7 @@ import { site } from '../../../content/site'
 import { AppearanceMenu } from '../AppearanceMenu/AppearanceMenu'
 import { AskMe } from '../AskMe/AskMe'
 import { ContactLinks } from '../ContactLinks/ContactLinks'
+import { Logo } from '../Logo/Logo'
 import { Text } from '../Text/Text'
 import styles from './SiteSidebar.module.css'
 
@@ -21,7 +22,7 @@ export function SiteSidebar() {
     <header className={styles.header}>
       <div className={styles.sidebar}>
         <Link to="/" className={styles.name}>
-          {site.name}
+          <Logo />
         </Link>
         <nav aria-label="Main" className={styles.nav}>
           <ul className={styles.links}>

@@ -1,0 +1,13 @@
+.logo {
+  display: block;
+  width: auto;
+  height: 100%;
+  color: var(--color-text);
+  /* A hairline around the letters, so the thinnest strokes hold at small sizes. */
+  stroke: currentColor;
+  stroke-width: 0.6;
+}
+
+.star {
+  color: var(--color-link);
+}

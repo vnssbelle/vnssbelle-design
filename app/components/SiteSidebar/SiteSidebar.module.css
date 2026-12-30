@@ -27,8 +27,10 @@
 
 .name {
   grid-area: name;
+  justify-self: start;
+  height: 2.5rem;
+  margin-block-end: var(--space-1);
   color: var(--color-text);
-  text-decoration: none;
 }
 
 .topline .title {
@@ -114,11 +116,12 @@
     background: var(--grain, none) var(--color-canvas);
   }
 
+  /* Taller than the line beside it, so it hangs evenly above and below. */
   .name {
-    display: flex;
+    --logo-height: 4.5rem;
     flex: none;
-    align-items: center;
-    min-height: var(--size-target);
+    height: var(--logo-height);
+    margin-block: calc((var(--size-target) - var(--logo-height)) / 2);
   }
 
   .topline .title {

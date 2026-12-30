@@ -20,7 +20,14 @@ const paths = {
       <path d="M10 9.5V14M10 6v.5" />
     </>
   ),
-  spark: <path d="M10 2v5M10 13v5M2 10h5M13 10h5M5 5l2 2M13 13l2 2M15 5l-2 2M7 13l-2 2" />,
+  // The star from the logo, with a finer line so its points stay sharp.
+  spark: (
+    <path
+      d="M14.2 5.9C14.2 5.9 11.9 8.2 11.9 9.9C12 11.7 14.6 13.7 14.6 13.7C14.6 13.7 12.1 11.6 10.1 11.7C8.1 11.8 5.8 14.1 5.8 14.1C5.8 14.1 8.1 11.8 8.1 10.1C8 8.3 5.4 6.3 5.4 6.3C5.4 6.3 7.9 8.4 9.9 8.3C11.9 8.2 14.2 5.9 14.2 5.9ZM10 1.4C10 1.4 10 6.2 11.3 8.1C12.6 10 15.9 10 15.9 10C15.9 10 12.6 10 11.3 11.9C10 13.8 10 18.6 10 18.6C10 18.6 10 13.8 8.7 11.9C7.4 10 4.1 10 4.1 10C4.1 10 7.4 10 8.7 8.1C10 6.2 10 1.4 10 1.4Z"
+      fill="currentColor"
+      strokeWidth="1"
+    />
+  ),
   warning: <path d="M10 2.5 18.5 17h-17ZM10 8v4M10 14v.5" />,
 } satisfies Record<string, ReactNode>
 
