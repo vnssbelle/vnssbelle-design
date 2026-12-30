@@ -5,10 +5,11 @@ body{font-family:'Figtree',system-ui,sans-serif;color:var(--ink);background:var(
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .12 0 0 0 0 .01 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
 .serif{font-family:'Instrument Serif',Didot,serif;font-weight:400}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 header.top{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
 .logo{display:block;color:var(--ink)}
-.logo img,.logo svg{display:block;height:52px;width:auto}
+.logo img,.logo svg{display:block;height:68px;width:auto}
+@media (max-width:600px){.logo img,.logo svg{height:56px}}
 nav.links{display:flex;gap:22px;font-size:15px;font-weight:500}
 nav.links a{text-decoration:none;padding-bottom:2px;border-bottom:1.5px solid transparent}
 nav.links a:hover,nav.links a[aria-current]{border-color:var(--ink)}
@@ -19,6 +20,8 @@ nav.links a:hover,nav.links a[aria-current]{border-color:var(--ink)}
 .btn.ghost:hover{background:var(--butter)}
 .btn svg{width:16px;height:16px}
 :focus-visible{outline:2.5px solid var(--ink-2);outline-offset:3px;border-radius:6px}
-footer{padding:36px 0 40px;font-size:13px;color:var(--ink-2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer{padding:36px 0 40px;font-size:14px;color:var(--ink-2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media (max-width:480px){header.top{flex-wrap:wrap;gap:12px}.logo img{height:40px}}
+@media (max-width:480px){header.top{flex-wrap:wrap;gap:12px}}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (min-width:1800px){html{zoom:1.2}}
