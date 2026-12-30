@@ -82,6 +82,16 @@ test.describe('without JavaScript', () => {
   })
 })
 
+test.describe('the journey without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+  test('shows every chapter with its own picture', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto('/journey')
+    await expect(page.locator('main ol > li [data-picture]:visible')).toHaveCount(4)
+    await expect(page.locator('main [data-picture]:visible')).toHaveCount(4)
+  })
+})
+
 test('unknown addresses show the not-found page', async ({ page }) => {
   for (const path of ['/nope', '/work/nope']) {
     await page.goto(path)
@@ -157,4 +167,38 @@ test('the follower labels work tiles, and stays away when motion is unwelcome', 
   // It never gets in the way of the tile itself.
   await page.mouse.click(1100, 300)
   await expect(page).toHaveURL('/system')
+})
+
+test('the journey picture follows the chapters in both directions', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/journey')
+  const chapters = page.locator('main ol > li')
+  const pinned = page.locator('main [data-picture]:visible')
+  const pictures = ['code', 'browser', 'person', 'blocks']
+  await expect(chapters).toHaveCount(4)
+  await expect(pinned).toHaveCount(1)
+
+  for (const index of [0, 1, 2, 3, 2, 1, 0]) {
+    await chapters.nth(index).evaluate((item) => item.scrollIntoView({ block: 'center' }))
+    await expect(pinned).toHaveAttribute('data-picture', pictures[index])
+    await expect(page.locator('main li[data-active="true"]')).toHaveCount(1)
+    await expect(chapters.nth(index)).toHaveAttribute('data-active', 'true')
+    await expect(pinned).toBeInViewport({ ratio: 1 })
+  }
+
+  // Jumping straight to the end skips the chapters in between.
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await expect(pinned).toHaveAttribute('data-picture', 'blocks')
+
+  const delays = () => pinned.locator('span').last().evaluate((cell) => getComputedStyle(cell).transitionDelay)
+  expect(await delays()).toBe('0s')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  expect(await delays()).toBe('0.36s')
+})
+
+test('on a phone every chapter has its own picture', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.goto('/journey')
+  await expect(page.locator('main [data-picture]:visible')).toHaveCount(4)
 })

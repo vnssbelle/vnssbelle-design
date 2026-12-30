@@ -2,7 +2,7 @@
 
 export const site = {
   name: 'Vanessabelle Vasallo',
-  title: 'Product Designer & Design Engineer',
+  title: 'Design Engineer',
 
   // Shown on About, and in search results.
   summary:

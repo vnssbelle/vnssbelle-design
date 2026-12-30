@@ -39,3 +39,19 @@
   border-radius: 50%;
   background: var(--color-action);
 }
+
+/* Under a second in all: 18 steps of 20ms, then the spring. */
+.animated .cell {
+  transition:
+    scale var(--duration-spring) var(--ease-spring),
+    border-radius var(--duration-spring) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+  transition-delay: calc(var(--steps) * 20ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated .cell {
+    transition: none;
+  }
+}

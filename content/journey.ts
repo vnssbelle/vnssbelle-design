@@ -51,7 +51,7 @@ export interface Stat {
 
 export const stats: readonly Stat[] = [
   { value: '8+', label: 'years of HTML, CSS and JavaScript' },
-  { value: '5+', label: 'years of React and TypeScript' },
+  { value: '6+', label: 'years of React and TypeScript' },
   { value: '2', label: 'apps’ design systems set from scratch' },
   { value: 'AA', label: 'WCAG level met by the theming I shipped' },
 ]

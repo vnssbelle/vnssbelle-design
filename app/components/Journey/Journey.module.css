@@ -28,3 +28,80 @@
     max-width: 18rem;
   }
 }
+
+.stage {
+  display: none;
+}
+
+/*
+ * Pinned: only with JavaScript and enough room. The picture and every chapter
+ * share one height, so each chapter lines up with the picture as it passes.
+ */
+@media (scripting: enabled) and (height >= 34rem) {
+  @container (width >= 40rem) {
+    .journey {
+      --step: 70svh;
+      /* The sticky bar above, which is lower beside the desktop sidebar. */
+      --bar: var(--size-top-bar);
+
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      column-gap: clamp(var(--space-8), 8cqi, var(--space-24));
+    }
+
+    .stage {
+      position: sticky;
+      inset-block-start: max(var(--bar), calc((100svh + var(--bar) - var(--step)) / 2));
+      display: grid;
+      align-self: start;
+      align-items: center;
+      height: var(--step);
+    }
+
+    .stage > * {
+      max-width: min(22rem, 60svh);
+    }
+
+    .chapters {
+      gap: 0;
+    }
+
+    .chapter {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      min-height: var(--step);
+    }
+
+    .picture {
+      display: none;
+    }
+
+    .words {
+      padding-inline-start: var(--space-6);
+      border-inline-start: var(--border-width-thick) solid transparent;
+      transition: border-color var(--duration-base) var(--ease-out);
+    }
+
+    .words > * {
+      transition: color var(--duration-base) var(--ease-out);
+    }
+
+    .chapter[data-active='true'] .words {
+      border-color: var(--color-link);
+    }
+
+    /* Quieter through colour, not opacity, so it stays easy to read. */
+    .chapter[data-active='false'] .words > * {
+      color: var(--color-text-muted);
+    }
+  }
+}
+
+@media (scripting: enabled) and (height >= 34rem) and (width >= 64rem) {
+  @container (width >= 40rem) {
+    .journey {
+      --bar: var(--size-topline);
+    }
+  }
+}
